@@ -56,8 +56,13 @@
         if (el) el.textContent = it[f] || "";
       });
       if (c.tagName === "A") c.setAttribute("href", safeHref(it.href));
+      c.removeAttribute("data-template");
+      c.hidden = false;
       container.insertBefore(c, anchor);
     });
+    // sections with no built-in content stay hidden until something is added
+    var section = container.closest("section");
+    if (section && items.length) section.hidden = false;
   }
 
   fetch(cfg.url + "/rest/v1/content?select=key,value", {

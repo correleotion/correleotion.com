@@ -1,6 +1,11 @@
 <header class="hero">
   <div class="hero__grid">
     <div class="hero__main">
+  <span class="badge-available">
+    <span class="badge-available__dot"></span>
+    <span data-cms="hero.avail">Available for 2026 internships</span>
+  </span>
+
   <div class="hero__coords">
     <span
       ><span data-cms="hero.location">PATHUM THANI, TH</span>
@@ -36,16 +41,17 @@
     <a href="#work" class="btn-primary" data-track="hero-view-work">
       <span data-cms="hero.btnWork">View work</span> <span class="arrow">→</span>
     </a>
-    <a href="https://github.com/correleotion" class="btn-outline" data-track="hero-github">GitHub</a>
-    <span class="badge-available">
-      <span class="badge-available__dot"></span>
-      <span data-cms="hero.avail">Available for 2026 internships</span>
-    </span>
+    <a href="/thanakorn_resume.pdf" target="_blank" rel="noopener" class="btn-outline" data-track="hero-cv">Résumé ↗</a>
+    <a href="#contact" class="btn-outline" data-track="hero-contact">Contact</a>
+    <a href="https://github.com/correleotion" class="hero__textlink" data-track="hero-github">GitHub ↗</a>
   </div>
     </div>
 
     <aside class="hero__side" aria-hidden="true">
-      <pre id="hero-ascii" class="hero-ascii"></pre>
+      <div class="panel-frame">
+        <div class="panel-frame__bar"><span>fig. 01 — correlation</span><span class="panel-frame__live">● live</span></div>
+        <pre id="hero-ascii" class="hero-ascii"></pre>
+      </div>
     </aside>
   </div>
 </header>

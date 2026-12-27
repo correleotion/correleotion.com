@@ -1,22 +1,25 @@
+---
+const links = [
+  { id: 'work', label: 'work' },
+  { id: 'experience', label: 'experience' },
+  { id: 'stack', label: 'stack' },
+  { id: 'about', label: 'about' },
+  { id: 'contact', label: 'contact' },
+];
+---
+
 <nav class="nav">
   <div class="nav__inner">
     <a href="#top" class="brand" data-track="brand-home">
       <span class="brand__dot"></span>
       correleotion
     </a>
-    <div class="nav__links">
-      <a href="#about" class="nav__link" data-track="nav-about">about</a>
-      <a href="#work" class="nav__link" data-track="nav-work">work</a>
-      <a href="#stack" class="nav__link" data-track="nav-stack">stack</a>
-      <a href="#contact" class="nav__link" data-track="nav-contact">contact</a>
-      <div class="nav__toggles">
-        <a href="/thanakorn_resume.pdf" target="_blank" rel="noopener" class="btn-ghost btn-ghost--icon" data-track="cv-open">
-          CV <span class="btn-ghost__icon">↗</span>
-        </a>
-        <button type="button" class="btn-ghost btn-ghost--icon" data-action="toggle-theme" data-track="theme-toggle">
-          <span class="btn-ghost__icon" data-role="theme-icon">●</span><span data-role="theme-label">DARK</span>
-        </button>
-      </div>
+    <div class="nav__links" id="nav-links">
+      {links.map((l) => <a href={`#${l.id}`} class="nav__link" data-track={`nav-${l.id}`}>{l.label}</a>)}
+    </div>
+    <div class="nav__actions">
+      <a href="/thanakorn_resume.pdf" target="_blank" rel="noopener" class="btn-ghost" data-track="cv-open">CV ↗</a>
+      <button type="button" class="btn-ghost nav__menu" data-action="toggle-menu" data-track="nav-menu" aria-expanded="false" aria-controls="nav-links">MENU</button>
     </div>
   </div>
 </nav>

@@ -1,8 +1,11 @@
 ---
+import ProjectArt from './ProjectArt.astro';
+
 // Project grid — edit this array to add/remove/reorder cards.
 const projects = [
   {
     num: '02',
+    art: 'scatter',
     href: 'https://github.com/correleotion/Statistical-Analysis-of-Performance-Factors-in-Formula-1-2010-2024-',
     lang: 'Python · Stats',
     title: 'F1 Performance Factor Analysis',
@@ -11,6 +14,7 @@ const projects = [
   },
   {
     num: '03',
+    art: 'bars',
     href: 'https://github.com/correleotion/Data-Visualization-Using-Python-Project',
     lang: 'Python · Viz',
     title: 'Data Visualization Project',
@@ -19,6 +23,7 @@ const projects = [
   },
   {
     num: '04',
+    art: 'scan',
     href: 'https://github.com/correleotion/MP-Asset-Scanner',
     lang: 'Python · Tool',
     title: 'MP Asset Scanner',
@@ -27,6 +32,7 @@ const projects = [
   },
   {
     num: '05',
+    art: 'ui',
     href: 'https://github.com/correleotion/unbuy',
     lang: 'TypeScript',
     title: 'unbuy',
@@ -39,7 +45,7 @@ const projects = [
 <section id="work" class="section">
   <div class="section__head section__head--split">
     <div class="section__head-group">
-      <span class="section__num">04</span>
+      <span class="section__num" aria-hidden="true"></span>
       <h2 class="section__title" data-cms="work.title">Selected Projects</h2>
     </div>
     <a href="https://github.com/correleotion?tab=repositories" class="link-muted" data-track="all-repos" data-cms="work.allRepos">all repos ↗</a>
@@ -47,6 +53,7 @@ const projects = [
 
   <!-- featured -->
   <a href="https://github.com/correleotion/Durian-Leaf-Disease-Classification" class="card-featured" data-track="project-durian-leaf">
+    <div class="card-featured__body">
     <div class="card-featured__head">
       <span class="card-featured__tag" data-cms="work.feat.tag">★ FEATURED</span>
       <span class="card-featured__lang" data-cms="work.feat.lang">Jupyter / PyTorch</span>
@@ -62,6 +69,8 @@ const projects = [
       <span class="tag--invert">CNN</span>
       <span class="tag--invert">Image Augmentation</span>
     </div>
+    </div>
+    <div class="card-featured__art"><ProjectArt kind="vision" /></div>
   </a>
 
   <!-- grid -->
@@ -69,6 +78,7 @@ const projects = [
     {
       projects.map((p) => (
         <a href={p.href} class="card" data-track={`project-${p.num}-` + p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 24)}>
+          <div class="card__art"><ProjectArt kind={p.art} /></div>
           <div class="card__head">
             <span class="card__num">{p.num}</span>
             <span class="card__lang" data-cms={`work.${p.num}.lang`}>{p.lang}</span>

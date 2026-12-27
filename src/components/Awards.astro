@@ -1,24 +1,12 @@
 ---
-// Awards — edit this array with real competition results.
-const awards = [
-  {
-    place: '1st place',
-    title: 'Competition title — edit me',
-    sub: 'Organizer / event · 2025',
-    desc: 'Short note on what the project did and why it placed — replace with your real competition result.',
-  },
-  {
-    place: 'Finalist',
-    title: 'Hackathon / contest — edit me',
-    sub: 'Organizer / event · 2024',
-    desc: 'Another competition result — edit the placement, title, organizer, year, and description.',
-  },
-];
+// Awards — add real results here (or via /admin). The section stays hidden while empty.
+// Shape: { place: '1st place', title: '…', sub: 'Organizer · 2025', desc: '…' }
+const awards: { place: string; title: string; sub: string; desc: string }[] = [];
 ---
 
-<section id="awards" class="section">
+<section id="awards" class="section" hidden={awards.length === 0}>
   <div class="section__head">
-    <span class="section__num">06</span>
+    <span class="section__num" aria-hidden="true"></span>
     <h2 class="section__title" data-cms="awards.title">Awards</h2>
   </div>
   <div class="timeline">
@@ -37,10 +25,13 @@ const awards = [
         </div>
       ))
     }
-    <div class="timeline__row">
-      <div class="timeline__time timeline__time--faint">[ add ]</div>
+    <!-- template for items added from /admin -->
+    <div class="timeline__row" data-template hidden>
+      <div class="timeline__place"><span class="diamond">◆</span><span></span></div>
       <div>
-        <div class="timeline__add" data-cms="awards.add">Add another award — edit this entry</div>
+        <div class="timeline__title"></div>
+        <div class="timeline__sub"></div>
+        <p class="timeline__desc"></p>
       </div>
     </div>
   </div>

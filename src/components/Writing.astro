@@ -1,37 +1,32 @@
 ---
-// Writing list — edit this array to add posts. `draft: true` renders the muted style.
-const posts = [
-  { date: '2026.05', title: 'Training a leaf-disease classifier on a tiny dataset', href: '#' },
-  { date: '2026.02', title: 'What 14 seasons of F1 data say about qualifying', href: '#' },
-  { draft: true, title: 'Add your own post — replace these placeholders', href: '#' },
-];
+// Writing — add published posts here (or via /admin). The section stays hidden while empty.
+// Shape: { date: '2026.05', title: '…', href: 'https://…' }
+const posts: { date: string; title: string; href: string }[] = [];
 ---
 
-<section id="writing" class="section">
+<section id="writing" class="section" hidden={posts.length === 0}>
   <div class="section__head section__head--split">
     <div class="section__head-group">
-      <span class="section__num">07</span>
+      <span class="section__num" aria-hidden="true"></span>
       <h2 class="section__title" data-cms="writing.title">Writing</h2>
     </div>
     <span class="section__aside" data-cms="writing.note">notes &amp; build logs</span>
   </div>
   <div class="timeline">
     {
-      posts.map((post, i) =>
-        post.draft ? (
-          <a href={post.href} class="writing-row">
-            <span class="writing-row__date" data-cms={`writing.${i + 1}.date`}>draft</span>
-            <span class="writing-row__title writing-row__title--draft" data-cms={`writing.${i + 1}.name`}>{post.title}</span>
-            <span class="writing-row__arrow writing-row__arrow--faint">→</span>
-          </a>
-        ) : (
-          <a href={post.href} class="writing-row">
-            <span class="writing-row__date" data-cms={`writing.${i + 1}.date`}>{post.date}</span>
-            <span class="writing-row__title" data-cms={`writing.${i + 1}.name`}>{post.title}</span>
-            <span class="writing-row__arrow">→</span>
-          </a>
-        )
-      )
+      posts.map((post, i) => (
+        <a href={post.href} class="writing-row">
+          <span class="writing-row__date" data-cms={`writing.${i + 1}.date`}>{post.date}</span>
+          <span class="writing-row__title" data-cms={`writing.${i + 1}.name`}>{post.title}</span>
+          <span class="writing-row__arrow">→</span>
+        </a>
+      ))
     }
+    <!-- template for items added from /admin -->
+    <a href="#" class="writing-row" data-template hidden>
+      <span class="writing-row__date"></span>
+      <span class="writing-row__title"></span>
+      <span class="writing-row__arrow">→</span>
+    </a>
   </div>
 </section>

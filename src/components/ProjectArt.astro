@@ -1,0 +1,40 @@
+---
+// Decorative schematics for project cards. Illustrative only — no real data.
+const { kind } = Astro.props;
+const dots = [[14,66],[28,58],[36,62],[50,48],[60,52],[72,38],[86,42],[96,28],[110,32],[122,20],[134,24],[146,12]];
+---
+
+<svg class="art" viewBox="0 0 160 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+  <path class="art__grid" d="M0 20H160M0 40H160M0 60H160M40 0V80M80 0V80M120 0V80" />
+  {kind === 'vision' && (
+    <g>
+      <path class="art__accent" d="M26 62C30 28 66 10 134 16C128 54 92 74 26 62Z" />
+      <path d="M26 62C62 50 96 34 134 16M60 49L58 30M84 39L86 22M70 45L90 56M98 32L112 44" />
+      <rect class="art__accent" x="74" y="42" width="26" height="20" stroke-dasharray="3 3" />
+    </g>
+  )}
+  {kind === 'scatter' && (
+    <g>
+      <path class="art__accent" d="M10 70L150 10" />
+      {dots.map(([x, y]) => <circle cx={x} cy={y} r="2.5" />)}
+    </g>
+  )}
+  {kind === 'bars' && (
+    <g>
+      {[30, 48, 38, 62, 52, 70].map((h, i) => <rect class={i === 5 ? 'art__accent' : undefined} x={16 + i * 23} y={76 - h} width="13" height={h} />)}
+    </g>
+  )}
+  {kind === 'scan' && (
+    <g>
+      {[14, 30, 46, 62].map((y, i) => <path d={`M22 ${y}h8v8h-8zM40 ${y + 4}h${[70, 52, 84, 40][i]}`} />)}
+      <path class="art__accent" d="M8 40H152" />
+    </g>
+  )}
+  {kind === 'ui' && (
+    <g>
+      <rect x="20" y="10" width="120" height="62" rx="4" />
+      <path d="M20 24H140M30 34h44M30 42h30" />
+      <rect class="art__accent" x="86" y="34" width="44" height="28" rx="3" />
+    </g>
+  )}
+</svg>

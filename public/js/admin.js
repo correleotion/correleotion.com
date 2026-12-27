@@ -99,7 +99,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.118.0';
           drawLine(views);
           const BTN_NAMES = {
             'theme-toggle': 'Theme (dark/light)', 'cv-open': 'CV open', 'brand-home': 'Logo → top',
-            'nav-about': 'Nav: about', 'nav-work': 'Nav: work', 'nav-stack': 'Nav: stack', 'nav-contact': 'Nav: contact',
+            'nav-about': 'Nav: about', 'nav-experience': 'Nav: experience', 'nav-menu': 'Mobile menu', 'hero-cv': 'Résumé (hero)', 'hero-contact': 'Contact (hero)', 'nav-work': 'Nav: work', 'nav-stack': 'Nav: stack', 'nav-contact': 'Nav: contact',
             'hero-view-work': 'View work', 'hero-github': 'GitHub (hero)', 'email': 'Email link',
             'social-github': 'GitHub (social)', 'social-linkedin': 'LinkedIn', 'social-x': 'X', 'social-instagram': 'Instagram',
             'contact-send': 'Send message', 'all-repos': 'All repos', 'project-durian-leaf': 'Project: Durian Leaf',
@@ -108,7 +108,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.118.0';
             (r) => BTN_NAMES[r.data.button] || r.data.button));
           drawBars('bars-clicks', tally(clicks, (r) => r.data?.text || r.data?.href || '(unknown)'));
 
-          const SECTION_IDS = ['about', 'education', 'experience', 'work', 'stack', 'awards', 'writing', 'contact'];
+          const SECTION_IDS = ['work', 'experience', 'stack', 'about', 'education', 'awards', 'writing', 'contact'];
           const secCount = new Map(SECTION_IDS.map((id) => [id, 0]));
           sects.forEach((r) => {
             const k = r.data?.section;
@@ -150,7 +150,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.118.0';
           ctx.clearRect(0, 0, W, H);
 
           const cs = getComputedStyle(document.documentElement);
-          const ink = cs.getPropertyValue('--fg').trim();
+          const ink = cs.getPropertyValue('--accent').trim();
           const grid = cs.getPropertyValue('--line').trim();
           const faint = cs.getPropertyValue('--faint').trim();
 
@@ -268,9 +268,9 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.118.0';
 
         // ================= content editor =================
         const SECTION_NAMES = {
-          hero: 'Hero', 'meta-strip': 'Meta strip', about: '01 · About', education: '02 · Education',
-          experience: '03 · Experience', work: '04 · Projects', stack: '05 · Stack',
-          awards: '06 · Awards', writing: '07 · Writing', contact: '08 · Contact', footer: 'Footer',
+          hero: 'Hero', 'meta-strip': 'Meta strip', work: 'Projects', experience: 'Experience',
+          stack: 'Stack', about: 'About', education: 'Education', awards: 'Awards',
+          writing: 'Writing', contact: 'Contact', footer: 'Footer',
         };
         // sections that support adding NEW items from the CMS (cloned on the live site)
         const EXTRA_DEFS = {
